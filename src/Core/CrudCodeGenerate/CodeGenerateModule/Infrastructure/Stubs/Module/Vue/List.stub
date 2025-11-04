@@ -1,0 +1,61 @@
+<script setup lang="ts">
+
+import {computed, reactive, ref} from "vue";
+
+import CrudTable from '@/ui-components/crud/table/CrudTable.vue';
+
+const props = defineProps({
+  id: {type: [String, Number], default: 0},
+  useHandler: {type: Object, required: true},
+})
+
+const useHandler = props.useHandler
+const { model, http } = useHandler;
+const { headers } = model
+
+const title    = model.labels.table;
+const apiUrl   = model.api_url;
+const frontUrl = model.front_url;
+
+const tableEmit = {
+  select  : (response) => { const  { item, name, key } = response;  },
+  checked : (response) => { const  { item, name, key } = response;  },
+}
+
+</script>
+
+<template>
+
+  <div>
+
+    <CrudTable
+
+        :title="title"
+        :api_url="apiUrl"
+        :front_url="frontUrl"
+        :headers="headers"
+
+        @select="tableEmit.select"
+        @checked="tableEmit.checked" >
+
+<!--          <template #TH-HEADER-name="{item}">-->
+<!--            {{item.key}}-->
+<!--          </template>-->
+
+<!--          <template #TD-ITEM-name="{item}">-->
+<!--              <pre>{{item}}</pre>-->
+<!--          </template>-->
+
+<!--          <template #TD-ACTIONS="{item}">-->
+<!--              <pre>{{item}}</pre>-->
+<!--          </template>-->
+
+    </CrudTable>
+
+  </div>
+
+</template>
+
+<style scoped>
+
+</style>

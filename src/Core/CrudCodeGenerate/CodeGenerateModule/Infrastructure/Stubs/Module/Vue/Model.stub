@@ -1,0 +1,4 @@
+import {computed, reactive, ref} from "vue";
+
+export default {{ VUE_FIELDS }}
+

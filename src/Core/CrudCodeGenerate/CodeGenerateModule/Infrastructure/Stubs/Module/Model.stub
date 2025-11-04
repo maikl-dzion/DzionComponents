@@ -1,0 +1,20 @@
+<?php
+
+namespace {{ NAMESPACE }}{{ MODEL_NAME }}\Models;
+
+use {{ DEPENDENCY_NAMESPACE }}\Traits\CrudModelTrait;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class {{ MODEL_NAME }} extends Model
+{
+
+   use HasFactory;
+
+   use CrudModelTrait;
+
+   protected $fillable = [
+        {{ MODEL_FIELDS }}
+   ];
+
+}

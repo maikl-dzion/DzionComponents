@@ -1,0 +1,21 @@
+<?php
+
+namespace {{ NAMESPACE }}{{ MODEL_NAME }}\Repositories;
+
+use Illuminate\Database\Eloquent\Model;
+use {{ DEPENDENCY_NAMESPACE }}\Traits\CrudRepositoryTrait;
+use {{ NAMESPACE }}{{ MODEL_NAME }}\Models\{{ MODEL_NAME }};
+
+class {{ MODEL_NAME }}Repository {
+
+    use CrudRepositoryTrait;
+
+    protected array $relationships = [{{ RELATIONSHIPS }}];
+
+    public function __construct(
+       protected {{ MODEL_NAME }} $model
+    )
+    {
+    }
+
+}

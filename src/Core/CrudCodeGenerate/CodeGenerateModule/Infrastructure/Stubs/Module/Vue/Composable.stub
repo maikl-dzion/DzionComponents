@@ -1,0 +1,25 @@
+import {computed, reactive, ref} from "vue";
+
+// @ts-ignore
+import useCrudFormAction from '@/composables/crud/use-base/useCrudFormAction.ts';
+// @ts-ignore
+import useCrudHttp from '@/composables/crud/use-base/useCrudHttp.ts';
+// @ts-ignore
+import useModel from '@/composables/crud/use-handlers/{{ MODEL_NAME }}/useModel.ts';
+// @ts-ignore
+import {use{{ MODEL_NAME }}Store} from '@/store/crud/{{ MODEL_NAME }}.ts';
+
+export default function useVirtualCardCopy() {
+
+    const model = useModel;
+    const store = use{{ MODEL_NAME }}Store();
+    const http  = useCrudHttp(useModel.api_url);
+    const crudFormAction = useCrudFormAction(http);
+
+    return {
+        store,
+        http,
+        model,
+        crudFormAction,
+    }
+}

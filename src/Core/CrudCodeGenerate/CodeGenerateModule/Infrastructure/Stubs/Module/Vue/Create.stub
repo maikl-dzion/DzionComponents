@@ -1,0 +1,61 @@
+<script setup lang="ts" >
+
+import {computed, reactive, ref} from "vue";
+
+import CrudForm from '@/ui-components/crud/form/FormEditor.vue';
+
+const props = defineProps({
+  useHandler: {type: Object, required: true },
+})
+
+const useHandler = props.useHandler
+const { model, http, crudFormAction } = useHandler;
+const { form } = model
+
+const title    = model.labels.form;
+const frontUrl = model?.front_url;
+
+const {
+  item,
+  error,
+  loading,
+
+  update,
+  create,
+} = crudFormAction;
+
+const submit = (data) => {
+    create(data)
+}
+
+</script>
+
+<template>
+  <div>
+
+    <CrudForm
+        :title="title"
+        :form_item="form"
+        @submit="submit" >
+
+        <template #FORM-HEADER >
+          <div class="card-header justify-content-between">
+            <div class="card-title"> Форма добавление {{title}}  </div>
+            <div class="prism-toggle">
+              <router-link :to="'/' + frontUrl + '/index'" class="btn btn-sm btn-primary-light">
+                Список <i class="ri-arrow-right-line ms-2 align-middle d-inline-block"></i>
+              </router-link>
+            </div>
+          </div>
+        </template>
+
+        <template v-if="loading" #FORM-ACTIONS >
+          <button class="btn btn-primary-light" type="button" disabled>
+            <span class="spinner-grow spinner-grow-sm align-middle" role="status"></span> Сохранение ...
+          </button>
+        </template>
+
+    </CrudForm>
+
+  </div>
+</template>

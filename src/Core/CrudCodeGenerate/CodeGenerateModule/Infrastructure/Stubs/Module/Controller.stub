@@ -1,0 +1,45 @@
+<?php
+
+namespace {{ NAMESPACE }}{{ MODEL_NAME }}\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+use Illuminate\Http\Request;
+
+use {{ NAMESPACE }}{{ MODEL_NAME }}\Repositories\{{ MODEL_NAME }}Repository;
+use {{ NAMESPACE }}{{ MODEL_NAME }}\Requests\{{ MODEL_NAME }}Request;
+use {{ DEPENDENCY_NAMESPACE }}\Traits\CrudApiControllerTrait;
+use {{ DEPENDENCY_NAMESPACE }}\Controller;
+
+class {{ MODEL_NAME }}Controller extends Controller
+{
+
+    use CrudApiControllerTrait;
+
+    public function __construct(
+       protected {{ MODEL_NAME }}Repository $repository
+    )
+    {}
+
+    /*********
+    public function store({{ MODEL_NAME }}Request $request) : JsonResponse | Response
+    {
+        $data = $request->all();
+
+        $result = $this->repository->create($data);
+
+        return $this->json($result);
+    }
+
+    public function update(int $id, {{ MODEL_NAME }}Request $request) : JsonResponse | Response
+    {
+
+         $data = $request->all();
+
+         $result = $this->repository->update($id, $data);
+
+         return $this->json($result);
+    }
+    **********/
+
+}

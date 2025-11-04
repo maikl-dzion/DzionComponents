@@ -1,0 +1,54 @@
+<script setup lang="ts">
+
+import {computed, reactive, ref} from "vue";
+
+import Layout from '@/layouts/Ynex.vue';
+
+import List from "./List.vue";
+import Create from './Create.vue';
+import Edit from './Edit.vue';
+import Show from './Show.vue';
+import Test from './Test.vue';
+
+const props = defineProps({
+  page: {type: String, required: true},
+  id: {type: [String, Number], default: 0},
+})
+
+import useComposableHandler from '@/composables/crud/use-handlers/{{ MODEL_NAME }}/useHandler.ts';
+const useHandler = useComposableHandler();
+
+</script>
+
+<template>
+  <div>
+
+    <template v-if="page == 'create'">
+      <Layout>
+         <Create :useHandler="useHandler" />
+      </Layout>
+    </template>
+    <template v-else-if="page == 'edit'">
+      <Layout>
+        <Edit :id="id" :useHandler="useHandler" />
+      </Layout>
+    </template>
+    <template v-else-if="page == 'show'">
+      <Layout>
+        <Show :id="id" :useHandler="useHandler" />
+      </Layout>
+    </template>
+    <template v-else-if="page == 'test'">
+      <Layout>
+        <Test :id="id" :useHandler="useHandler" />
+      </Layout>
+    </template>
+    <template v-else>
+      <Layout>
+        <List :useHandler="useHandler" />
+      </Layout>
+    </template>
+
+  </div>
+</template>
+

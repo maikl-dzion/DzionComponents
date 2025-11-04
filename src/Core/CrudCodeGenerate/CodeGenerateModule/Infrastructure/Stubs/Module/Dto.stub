@@ -1,0 +1,12 @@
+<?php
+
+namespace {{ NAMESPACE }}{{ MODEL_NAME }}\Dto;
+
+class {{ MODEL_NAME }}Dto
+{
+
+   public array $fields = [
+        {{ DTO_FIELDS }}
+   ];
+
+}

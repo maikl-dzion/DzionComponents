@@ -1,0 +1,41 @@
+<script setup lang="ts" >
+
+import {computed, reactive, ref} from "vue";
+
+import CrudForm from '@/ui-components/crud/form/FormEditor.vue';
+
+const props = defineProps({
+  id: {type: [String, Number], default: 0},
+  useHandler: {type: Object, required: true },
+})
+
+const id = props.id;
+
+const useHandler = props.useHandler
+const { model, http } = useHandler;
+const { form } = model
+
+const title    = model.labels.table;
+const frontUrl = model?.front_url;
+
+const item = ref({})
+
+const getItem = () => {
+  http.show(id).then(response => {
+    const { data } = response
+    item.value = data.result;
+  })
+}
+
+getItem();
+
+</script>
+
+<template>
+
+  <div>
+    {{item}}
+  </div>
+
+</template>
+

@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Capsule\Manager as Capsule;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Capsule::schema()->create('{{ TABLE_NAME }}', function (Blueprint $table) {
+            $table->id();
+            {{ MIGRATION_FIELDS }}
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Capsule::schema()->dropIfExists('{{ TABLE_NAME }}');
+    }
+};

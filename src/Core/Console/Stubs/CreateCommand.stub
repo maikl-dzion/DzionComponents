@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Console;
+
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+use Core\Console\BaseCommand;
+
+class {{COMMAND_NAME}} extends BaseCommand
+{
+
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        parent::configure();
+        $this->setName('command-name');
+        $this->setDescription('Команда');
+    }
+
+    protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+
+        $output->writeln(sprintf('<info> Команда создана </info>'));
+        return 0;
+    }
+
+}

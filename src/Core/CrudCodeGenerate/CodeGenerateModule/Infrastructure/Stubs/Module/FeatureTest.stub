@@ -1,0 +1,109 @@
+<?php
+
+namespace Tests\Feature;
+
+// use Illuminate\Foundation\Testing\RefreshDatabase;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Http\Response;
+use Tests\TestCase;
+use App\Models\User;
+use App\Models\{{ MODEL_NAME }};
+use {{ CRUD_SERVICE_NAMESPACE }}\Traits\CrudFeatureTestTrait;
+
+class {{ MODEL_NAME }}Test extends TestCase
+{
+
+    use CrudFeatureTestTrait;
+    // php artisan test tests/Feature/{{ MODEL_NAME }}Test.php
+
+    protected array $headers;
+    protected int $userId;
+    protected int $itemId;
+    protected string $url;
+
+    public function setUp(): void
+    {
+        parent::setUp();
+        $this->url = '/api/{{ API_URL }}';
+        // $this->headers = $this->auth();
+    }
+
+    public function getPayload(): array
+    {
+        return [
+            {{ FACTORY_FIELDS }}
+        ];
+    }
+
+    public function createModel(): mixed
+    {
+        return {{ MODEL_NAME }}::factory()->create();
+    }
+
+    public function deleteItem(int $id) : mixed
+    {
+        return $this->json('delete', $this->url . '/' . $id);
+    }
+
+    public function createItem() : mixed
+    {
+        $data = $this->getPayload();
+        $response = $this->json('post', $this->url, $data);
+        $data = (array)$response->json();
+        $this->itemId = $data['result']['id'] ?? 0 ;
+        return $data;
+    }
+
+    public function test_index(): void
+    {
+        $response = $this->json('get', $this->url);
+        $response->assertStatus(Response::HTTP_OK);
+    }
+
+    public function test_create(): void
+    {
+        $data = $this->getPayload();
+        $response = $this->json('post', $this->url, $data);
+        $response->assertStatus(Response::HTTP_OK);
+        $data = (array)$response->json();
+        $this->itemId = $data['result']['id'] ?? 0 ;
+        $this->deleteItem($this->itemId);
+    }
+
+    public function test_update(): void
+    {
+        $this->createItem();
+        $data = $this->getPayload();
+        $response = $this->json('put', $this->url . '/' . $this->itemId, $data);
+        $data = (array)$response->json();
+        $response->assertStatus(Response::HTTP_OK);
+        $this->itemId = $data['result']['id'] ?? 0 ;
+        $this->deleteItem($this->itemId);
+
+    }
+
+    public function test_delete(): void
+    {
+        $this->createItem();
+        $response = $this->json('delete', $this->url . '/' . $this->itemId);
+        $data = (array)$response->json();
+        $response->assertStatus(Response::HTTP_OK);
+    }
+
+    public function test_show(): void
+    {
+        $this->createItem();
+        $response = $this->json('get', $this->url . '/' . $this->itemId);
+        $data = (array)$response->json();
+        $response->assertStatus(Response::HTTP_OK);
+        $this->itemId = $data['result']['id'] ?? 0 ;
+        $this->deleteItem($this->itemId);
+
+    }
+
+}
+

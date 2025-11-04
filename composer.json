@@ -1,0 +1,45 @@
+{
+    "name": "dzion/dzion",
+    "authors": [
+        {
+            "name": "maikl-dzion",
+            "email": "maikldzion1967@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Dzion\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "symfony/http-foundation": "*",
+        "symfony/console": "^5.4",
+        "symfony/process": "*",
+        "illuminate/routing": "*",
+        "illuminate/container": "*",
+        "illuminate/events": "*",
+        "illuminate/database": "*",
+        "firebase/php-jwt": "^6.11",
+        "vlucas/phpdotenv": "^5.6",
+        "rakit/validation": "^1.4",
+        "guzzlehttp/guzzle": "^7.9",
+        "workerman/workerman": "^5.1",
+        "beberlei/assert": "^3.3",
+        "webmozart/assert": "^1.11",
+        "swiftmailer/swiftmailer": "^6.0",
+        "phpmailer/phpmailer": "^6.10",
+        "psr/container": "^1.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "symfony/var-dumper": "^6.4"
+    },
+    "scripts": {
+        "test": "./vendor/bin/phpunit tests"
+    }
+}

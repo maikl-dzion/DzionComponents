@@ -1,0 +1,41 @@
+<?php
+
+namespace {{ NAMESPACE }}{{ MODEL_NAME }}\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class {{ MODEL_NAME }}Request extends FormRequest
+{
+
+    public function authorize()
+    {
+        return true;
+    }
+
+    public function rules()
+    {
+        if($this->isMethod('POST')) return $this->store();
+        return $this->update();
+    }
+
+    protected function store() : array
+    {
+        return [
+           {{ VALIDATE_FIELDS }}
+        ];
+    }
+
+    protected function update() : array
+    {
+        return [
+           {{ VALIDATE_FIELDS }}
+        ];
+    }
+
+    public function messages() : array
+    {
+        return [
+            {{ VALIDATE_MESSAGES }}
+        ];
+    }
+}
